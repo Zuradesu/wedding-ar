@@ -6,6 +6,17 @@ import { BtnLink, DrawPath, Reveal, StaggerText } from "./motion";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
+const DAYS = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jum'at", "Sabtu"];
+const MONTHS_EN = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
+const MONTHS_ID = ["januari", "februari", "maret", "april", "mei", "juni", "juli", "agustus", "september", "oktober", "november", "desember"];
+
+function dayName(month: string, date: number) {
+  const m = month.toLowerCase();
+  const idx = Math.max(MONTHS_EN.indexOf(m), MONTHS_ID.indexOf(m));
+  const year = wedding.year;
+  return DAYS[new Date(year, idx, date).getDay()];
+}
+
 export function Schedule() {
   const { month, calendar, hotIndex, dateLong, venue, events, mapsUrl } = wedding;
   const ref = useRef<HTMLElement>(null);
@@ -34,7 +45,7 @@ export function Schedule() {
           <div className="row">
             {calendar.map((d, i) => (
               <motion.div key={d} className={i === hotIndex ? "cell hot" : "cell"} initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.15, duration: 0.7 }}>
-                <small>{month}</small>
+                <small>{dayName(month, d)}</small>
                 <b>
                   {d}
                   {i === hotIndex && (

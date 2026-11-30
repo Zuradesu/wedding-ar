@@ -176,22 +176,13 @@ a:focus-visible {
     border-bottom: 3px solid var(--red)
 }
 
-.cal .cell {
-    padding: 8px 0 14px;
-    border-left: 3px solid var(--red)
-}
+.cal .cell{padding:0 0 14px;border-left:3px solid var(--red)}
 
 .cal .cell:first-child {
     border-left: 0
 }
 
-.cal small {
-    display: block;
-    font-family: var(--display);
-    color: var(--red);
-    font-size: 1rem
-}
-
+.cal small{display:block;font-family:var(--display);color:var(--red);font-size:1rem;padding:8px 0 6px;border-bottom:3px solid var(--red);margin-bottom:12px}
 .cal b {
     font-family: var(--display);
     font-weight: 400;
@@ -218,11 +209,11 @@ a:focus-visible {
 
 .cal .wd {
     position: absolute;
-    right: 27%;
-    bottom: -34px;
+    right: 37%;
+    bottom: 1px;
     font-family: var(--display);
-    color: var(--ink);
-    font-size: .95rem;
+    color: var(--red);
+    font-size: 1.2rem;
     transform: rotate(-12deg)
 }
 
@@ -564,5 +555,7 @@ footer {
     cursor: pointer
 }
 
-.couple-art .ph.groom{object-position:50% 15%}
-.couple-art .ph.bride{object-position:50% 10%}
+.couple-art .ph-box{position:absolute;overflow:hidden}
+.couple-art .ph{width:100%;height:100%;object-fit:cover;display:block}
+.couple-art .ph.groom{object-position:50% 15%;transform:scale(1.2);transform-origin:50% 50%}
+.couple-art .ph.bride{object-position:50% 15%;}

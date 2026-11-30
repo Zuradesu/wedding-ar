@@ -5,6 +5,7 @@ export const wedding = {
   dateSee: "25.12.26",
   dateLong: "Jum'at, 25 December 2026",
   month: "December",
+  year: 2026,
   calendar: [24, 25, 26],
   hotIndex: 1,
   verse: {

@@ -9,8 +9,16 @@ export function CoupleArt() {
   const brideSrc = bride.coverPhoto || bride.photo;
   return (
     <div className="couple-art">
-      {groomSrc && <img className="ph groom" src={groomSrc} alt={groom.fullname} style={GROOM_BOX} />}
-      {brideSrc && <img className="ph bride" src={brideSrc} alt={bride.fullname} style={BRIDE_BOX} />}
+      {groomSrc && (
+  <div className="ph-box" style={GROOM_BOX}>
+    <img className="ph groom" src={groomSrc} alt={groom.fullname} />
+  </div>
+)}
+{brideSrc && (
+  <div className="ph-box" style={BRIDE_BOX}>
+    <img className="ph bride" src={brideSrc} alt={bride.fullname} />
+  </div>
+)}
       <img className="art" src="/images/couple.png" alt="Ilustrasi mempelai" />
     </div>
   );
