@@ -521,6 +521,8 @@ footer {
     display: block
 }
 
+.strip img:nth-child(3){object-position:50% 20%}
+
 .end {
   position: relative;
   overflow: hidden;
