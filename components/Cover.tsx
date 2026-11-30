@@ -15,7 +15,7 @@ function Doodle({ d, style, delay }: { d: string; style: MotionStyle; delay: num
   );
 }
 
-export function Cover({ onOpen }: { onOpen: () => void }) {
+export function Cover({ onOpen, guest }: { onOpen: () => void; guest: string }) {
   return (
     <motion.div id="cover" exit={{ y: "-100%", transition: { duration: 0.9, ease: [0.7, 0, 0.2, 1] } }}>
       <Doodle d={HEART} style={{ top: "9%", left: "9%" }} delay={0} />
@@ -31,6 +31,9 @@ export function Cover({ onOpen }: { onOpen: () => void }) {
           <span style={{ fontSize: "1.25rem" }}>{wedding.groom.name} &amp; {wedding.bride.name}</span>
           <br />{wedding.dateShort}
         </p>
+      </Rise>
+      <Rise delay={1.65}>
+        <p className="guest">Kepada Yth.<br /><b>{guest}</b></p>
       </Rise>
       <Rise delay={1.8}><Btn className="btn" onClick={onOpen}>Open Invitation</Btn></Rise>
     </motion.div>

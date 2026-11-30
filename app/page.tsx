@@ -1,7 +1,6 @@
-
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, MotionConfig } from "framer-motion";
 
 import { MusicToggle } from "@/components/MusicToggle";
@@ -19,43 +18,34 @@ export default function Page() {
   const [open, setOpen] = useState(false);
   const [ready, setReady] = useState(false);
   const [playing, setPlaying] = useState(false);
+  const [guest, setGuest] = useState("Tamu Undangan");
+
+  useEffect(() => {
+    const to = new URLSearchParams(window.location.search).get("to")?.trim();
+    if (to) setGuest(to);
+  }, []);
 
   function onOpen() {
     const player = audio.current;
 
-    // Unlock invitation
     setOpen(true);
     document.body.classList.remove("lock");
     window.scrollTo(0, 0);
 
-    // Play music directly from the button click
     if (player) {
       player.volume = 0.7;
-
-      player.play()
-        .then(() => {
-          console.log("Music started successfully");
-        })
-        .catch((error) => {
-          console.error("Music playback failed:", error);
-        });
+      player.play().catch((error) => console.error("Music playback failed:", error));
     }
 
-    // Show invitation content
-    setTimeout(() => {
-      setReady(true);
-    }, 500);
+    setTimeout(() => setReady(true), 500);
   }
 
   function toggle() {
     const player = audio.current;
-
     if (!player) return;
 
     if (player.paused) {
-      player.play().catch((error) => {
-        console.error("Music toggle failed:", error);
-      });
+      player.play().catch((error) => console.error("Music toggle failed:", error));
     } else {
       player.pause();
     }
@@ -63,8 +53,6 @@ export default function Page() {
 
   return (
     <MotionConfig reducedMotion="user">
-
-      {/* Background Music */}
       <audio
         ref={audio}
         src="/audio/lagu.mp3"
@@ -73,25 +61,13 @@ export default function Page() {
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
         onEnded={() => setPlaying(false)}
-        onError={() => {
-          console.error(
-            "Audio file could not be loaded:",
-            audio.current?.error
-          );
-        }}
+        onError={() => console.error("Audio file could not be loaded:", audio.current?.error)}
       />
 
-      {/* Opening Cover */}
       <AnimatePresence>
-        {!open && (
-          <Cover
-            key="cover"
-            onOpen={onOpen}
-          />
-        )}
+        {!open && <Cover key="cover" guest={guest} onOpen={onOpen} />}
       </AnimatePresence>
 
-      {/* Invitation Content */}
       {ready && (
         <>
           <main>
@@ -103,13 +79,9 @@ export default function Page() {
             <End />
           </main>
 
-          <MusicToggle
-            playing={playing}
-            onToggle={toggle}
-          />
+          <MusicToggle playing={playing} onToggle={toggle} />
         </>
       )}
-
     </MotionConfig>
   );
 }
