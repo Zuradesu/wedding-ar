@@ -17,7 +17,7 @@ export const wedding = {
   mapsUrl: "https://maps.app.goo.gl/WdKabKZ1SjuSAc6m8",
   events: [
     { title: "Akad", time: "08.00 WIB – 10.00 WIB" },
-    { title: "Resepsi", time: "11.00 WIB – 15.00 WIB" },
+    { title: "Resepsi", time: "11.00 WIB – Selesai" },
   ],
   gift: {
     banks: [
