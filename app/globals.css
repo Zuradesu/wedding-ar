@@ -563,3 +563,6 @@ footer {
     place-items: center;
     cursor: pointer
 }
+
+.couple-art .ph.groom{object-position:50% 15%}
+.couple-art .ph.bride{object-position:50% 10%}
