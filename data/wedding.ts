@@ -1,7 +1,7 @@
 export const wedding = {
   title: "We are getting married ",
-  groom: { name: "Azis", fullname: "Muhammad Azis", father: "Bapak Usman", mother: "Ibu Hj. Maryam Widati", photo: "/images/1.jpeg" },
-  bride: { name: "Risma", fullname: "Ai Risma Pitriya Saputri", father: "Bapak Lili Sumarli", mother: "Ibu Eem Nurlina", photo: "/images/2.jpeg" },
+  groom: { name: "Azis", fullname: "Muhammad Azis", father: "Bapak Usman", mother: "Ibu Hj. Maryam Widati", photo: "/images/10.jpeg" },
+  bride: { name: "Risma", fullname: "Ai Risma Pitriya Saputri", father: "Bapak Lili Sumarli", mother: "Ibu Eem Nurlina", photo: "/images/9.jpeg" },
   dateShort: "25.12.26",
   dateSee: "25.12.26",
   dateLong: "Jum'at, 25 December 2026",
@@ -21,7 +21,7 @@ export const wedding = {
   ],
   gift: {
     banks: [
-      { name: "BNI", color: "#0b5c8f", number: "7730562564", holder: "Muhamad Azis" },
+      { name: "BCA", color: "#0b5c8f", number: "7730562564", holder: "Muhamad Azis" },
       { name: "BCA", color: "#0a4fa0", number: "3210977111", holder: "Ai risma pitriya saputri" },
     ],
     whatsapp: "https://wa.me/6282218780372",
@@ -32,5 +32,5 @@ export const wedding = {
     { title: "Komitmen", text: "Dalam kurun waktu 2 bulan semenjak pertemuan pertama, kami memutuskan untuk bertunangan pada tanggal 7 Juni 2025. Dalam waktu 1 tahun lebih, kami hanya bertemu beberapa kali saja, karena keterbatasan jarak yang menghalangi kami." },
     { title: "New Chapter", text: "Kami rasa dalam kurun waktu 1 tahun lebih ini sudah cukup untuk memantapkan niat baik kami untuk menjalankan salah satu ibadah terpanjang seumur hidup." },
   ],
-  strip: ["/images/10.jpeg", "/images/6.jpeg", "/images/9.jpeg"],
+  strip: ["/images/4.jpeg", "/images/6.jpeg", "/images/11.jpeg"],
 };
