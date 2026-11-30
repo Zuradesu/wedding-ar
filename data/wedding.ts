@@ -1,8 +1,7 @@
 export const wedding = {
   title: "We are getting married ",
-  groom: { name: "Azis", fullname: "Muhammad Azis", father: "Bapak Usman", mother: "Ibu Hj. Maryam Widati", photo: "/images/10.jpeg" },
-  bride: { name: "Risma", fullname: "Ai Risma Pitriya Saputri", father: "Bapak Lili Sumarli", mother: "Ibu Eem Nurlina", photo: "/images/9.jpeg" },
-  dateShort: "25.12.26",
+  groom: { name: "Azis", fullname: "Muhammad Azis", father: "Bapak Usman", mother: "Ibu Hj. Maryam Widati", photo: "/images/10.jpeg", coverPhoto: "/images/1.jpeg" },
+  bride: { name: "Risma", fullname: "Ai Risma Pitriya Saputri", father: "Bapak Lili Sumarli", mother: "Ibu Eem Nurlina", photo: "/images/9.jpeg", coverPhoto: "/images/2.jpeg" },dateShort: "25.12.26",
   dateSee: "25.12.26",
   dateLong: "Jum'at, 25 December 2026",
   month: "December",
